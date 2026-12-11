@@ -4,7 +4,7 @@ import os
 from datetime import datetime
 
 # 1. Update this to the full path of your local Git repository
-REPO_PATH = "/path/to/your/repository"
+REPO_PATH = "/home/ee_2018_mrdhodare/Git/N473N_git_autocommit"
 INTERVAL_SECONDS = 100  # 1.5 minutes
 
 # 2. Your Git identity
@@ -15,13 +15,14 @@ def run_git(args):
     return subprocess.run(
         ["git"] + args,
         cwd=REPO_PATH,
-        capture_output=True,
-        text=True
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        universal_newlines=True
     )
 
 def setup_git_identity():
-    run_git(["config", "--global", "user.name", GIT_USER_NAME])
-    run_git(["config", "--global", "user.email", GIT_USER_EMAIL])
+    run_git(["config", "--local", "user.name", GIT_USER_NAME])
+    run_git(["config", "--local", "user.email", GIT_USER_EMAIL])
 
 def sync_changes():
     # Skip if repo doesn't exist or Git is currently locked/busy
